@@ -1,0 +1,8 @@
+{
+  "appId": "bf.drkam.coran365",
+  "appName": "DR K.A.M - Un Coran en 365 jours",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
