@@ -1,0 +1,14 @@
+{
+  "name": "dr-kam-coran-365-jours",
+  "version": "1.0.0",
+  "description": "DR K.A.M - Un Coran en 365 jours",
+  "main": "index.html",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vite": "^6.0.0"
+  },
+  "devDependencies": {}
+}
