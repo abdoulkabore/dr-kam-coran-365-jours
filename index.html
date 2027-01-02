@@ -5,27 +5,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b35">
-<title>DR K.A.M - Un Coran en 365 jours</title>
+<title>DR K.A.M – Un Coran en 365 jours</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6f2;color:#26352a}
-header{background:#176b35;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:24px}
-header p{margin:8px 0 0}
-main{max-width:750px;margin:auto;padding:15px}
-.card{background:white;padding:18px;margin-bottom:15px;border-radius:14px;box-shadow:0 2px 8px #0001}
-h2{font-size:19px;margin-top:0}
-button{background:#176b35;color:white;border:0;border-radius:9px;padding:13px 16px;font-size:15px;cursor:pointer}
+body{margin:0;background:#f4f7f3;color:#203326;font-family:Arial,sans-serif}
+header{background:#176b35;color:white;padding:22px 16px;text-align:center}
+header h1{font-size:22px;margin:0 0 7px}
+header p{margin:0;font-size:13px}
+main{max-width:760px;margin:auto;padding:15px}
+.card{background:white;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 2px 9px #0000000d}
+h2{font-size:18px;margin:0 0 13px;color:#176b35}
+button,select{padding:12px;border-radius:9px;border:1px solid #cbd8ce;font-size:15px}
+button{background:#176b35;color:white;border:0;cursor:pointer}
 button:disabled{opacity:.5}
-select{padding:12px;border:1px solid #ccc;border-radius:8px;width:100%}
-.progress{height:12px;background:#ddd;border-radius:20px;overflow:hidden}
-#bar{height:100%;width:0;background:#2b9951}
-.arabic{direction:rtl;text-align:right;font-size:27px;line-height:2;margin-top:12px}
-.french{font-size:16px;line-height:1.8;margin:10px 0}
-.verse{padding:15px 0;border-bottom:1px solid #eee}
-small{color:#657368}
-#status{font-size:14px;line-height:1.6}
-footer{text-align:center;padding:20px;font-size:12px;color:#68766b}
+select{background:white;width:100%;margin:7px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.progress{height:12px;background:#e2e9e3;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:#23934b}
+.verse{padding:15px 0;border-bottom:1px solid #e7eee8}
+.arabic{font-size:26px;line-height:2;text-align:right;direction:rtl;color:#173d28}
+.translation{font-size:15px;line-height:1.7;margin-top:8px}
+.small{font-size:13px;color:#64736a}
+#status{font-size:14px;line-height:1.6;color:#176b35}
+footer{text-align:center;padding:20px;font-size:12px;color:#64736a}
 </style>
 </head>
 <body>
@@ -33,81 +36,169 @@ footer{text-align:center;padding:20px;font-size:12px;color:#68766b}
 <h1>DR K.A.M</h1>
 <p>UN CORAN EN 365 JOURS</p>
 </header>
-
 <main>
 <section class="card">
-<h2>Bienvenue</h2>
-<p>Lis le Saint Coran en arabe et en français, jour après jour.</p>
+<h2>Ma progression</h2>
+<p id="day">Jour 1 sur 365</p>
 <div class="progress"><div id="bar"></div></div>
-<p id="progress">Progression : 0 jour terminé sur 365.</p>
+<p id="percent" class="small">0 % terminé</p>
+<button id="done">Marquer la lecture du jour comme terminée</button>
 </section>
 
 <section class="card">
-<h2>Programme de lecture</h2>
-<p id="today">Jour 1 sur 365</p>
-<button id="read">Ouvrir ma lecture</button>
-<button id="complete">Terminer ma journée</button>
+<h2>Lecture du jour</h2>
+<p id="dailyInfo" class="small">Préparation du programme...</p>
+<div id="dailyVerses"></div>
 </section>
 
 <section class="card">
-<h2>Lecture du Coran</h2>
-<div id="verses">
-<p>Les versets apparaîtront ici après le téléchargement des données.</p>
+<h2>Choisir une sourate</h2>
+<select id="surah">
+<option value="1">1 - Al-Fatiha</option>
+</select>
+<div class="actions">
+<button id="read">Lire la sourate</button>
+<button id="download">Télécharger le Coran</button>
 </div>
+<p id="status">Connexion à QuranEnc nécessaire pour le premier téléchargement.</p>
 </section>
 
 <section class="card">
-<h2>Télécharger les données</h2>
-<p>Prépare le texte pour la lecture hors connexion.</p>
-<button id="download">Télécharger le contenu</button>
-<p id="status">En attente du téléchargement.</p>
+<h2>Texte et traduction</h2>
+<div id="content"><p class="small">Choisis une sourate ou télécharge les données pour commencer.</p></div>
 </section>
 
 <section class="card">
-<h2>Informations</h2>
-<p>Traduction française : Muhammad Hamidullah, sous réserve de validation des conditions de réutilisation.</p>
-<p><a href="https://quranenc.com/fr/browse/french_hameedullah" target="_blank">Source de traduction QuranEnc</a></p>
+<h2>Source et traduction</h2>
+<p class="small">Traduction française des sens du Coran : Muhammad Hamidullah. Source : QuranEnc.com. Le texte de la traduction doit rester inchangé. Version : affichée après téléchargement des informations de la traduction.</p>
+<a href="https://quranenc.com/fr/browse/french_hameedullah" target="_blank">Consulter QuranEnc</a>
 </section>
 </main>
-
-<footer>DR K.A.M – Application gratuite</footer>
+<footer>DR K.A.M – Application gratuite de lecture du Coran</footer>
 
 <script>
-const KEY="drkam_progress";
-function getProgress(){
- try{return JSON.parse(localStorage.getItem(KEY)||"[]")}
- catch(e){return []}
+const API="https://quranenc.com/api/v1";
+const KEY="french_hameedullah";
+const DB="DRKAM_CORAN";
+let db;
+let allVerses=[];
+let completed=JSON.parse(localStorage.getItem("drkam_done")||"[]");
+let start=localStorage.getItem("drkam_start");
+if(!start){start=new Date().toISOString().slice(0,10);localStorage.setItem("drkam_start",start);}
+
+const names=["Al-Fatiha","Al-Baqara","Al-Imran","An-Nisa","Al-Maida","Al-Anam","Al-Araf","Al-Anfal","At-Tawba","Yunus","Hud","Yusuf","Ar-Rad","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Muminun","An-Nur","Al-Furqan","Ash-Shuara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajda","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiya","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqia","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahana","As-Saff","Al-Jumua","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqa","Al-Maarij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyama","Al-Insan","Al-Mursalat","An-Naba","An-Naziat","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-Ala","Al-Ghashiya","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyina","Az-Zalzala","Al-Adiyat","Al-Qaria","At-Takathur","Al-Asr","Al-Humaza","Al-Fil","Quraysh","Al-Maun","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("surahs",{keyPath:"number"});
+  req.onsuccess=()=>{db=req.result;resolve();};
+  req.onerror=()=>reject(req.error);
+ });
 }
-function update(){
- const done=getProgress();
- document.getElementById("progress").textContent=
- "Progression : "+done.length+" jours terminés sur 365.";
- document.getElementById("bar").style.width=
- Math.min(100,done.length/365*100)+"%";
+function saveSurah(n,rows){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("surahs","readwrite");
+  tx.objectStore("surahs").put({number:n,rows});
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
 }
-const day=Math.min(365,Math.floor(
- (Date.now()-new Date(new Date().getFullYear(),0,1).getTime())/86400000
- )+1);
-document.getElementById("today").textContent="Jour "+day+" sur 365";
-
-document.getElementById("complete").onclick=()=>{
- const done=getProgress();
- if(!done.includes(day))done.push(day);
- localStorage.setItem(KEY,JSON.stringify(done));
- update();
- alert("Journée enregistrée.");
+function getSurah(n){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("surahs","readonly");
+  const req=tx.objectStore("surahs").get(n);
+  req.onsuccess=()=>resolve(req.result?.rows||null);
+  req.onerror=()=>reject(req.error);
+ });
+}
+function elapsed(){
+ const a=new Date(start+"T00:00:00");
+ const b=new Date();b.setHours(0,0,0,0);
+ return Math.max(1,Math.min(365,Math.floor((b-a)/86400000)+1));
+}
+function updateProgress(){
+ const count=completed.length;
+ document.getElementById("day").textContent="Jour "+elapsed()+" sur 365";
+ document.getElementById("bar").style.width=(count/365*100)+"%";
+ document.getElementById("percent").textContent=count+" jours terminés sur 365 ("+Math.round(count/365*100)+" %)";
+ document.getElementById("done").textContent=completed.includes(elapsed())?"Lecture du jour terminée ✓":"Marquer la lecture du jour comme terminée";
+}
+function dayRange(day,total){
+ return {start:Math.floor((day-1)*total/365),end:Math.floor(day*total/365)};
+}
+async function fetchSurah(n){
+ const cached=await getSurah(n);
+ if(cached)return cached;
+ const response=await fetch(`${API}/translation/sura/${KEY}/${n}`);
+ if(!response.ok)throw Error("Impossible de charger la sourate "+n);
+ const data=await response.json();
+ if(!data.result||!data.result.length)throw Error("Données absentes pour la sourate "+n);
+ await saveSurah(n,data.result);
+ return data.result;
+}
+function showRows(rows,title){
+ const box=document.getElementById("content");
+ box.innerHTML="<h2>"+title+"</h2>";
+ rows.forEach(v=>{
+  const item=document.createElement("div");item.className="verse";
+  const ar=document.createElement("div");ar.className="arabic";ar.textContent=v.arabic_text||"";
+  const fr=document.createElement("div");fr.className="translation";fr.textContent=v.translation||"";
+  const num=document.createElement("div");num.className="small";num.textContent="Verset "+v.aya;
+  item.append(ar,fr,num);box.appendChild(item);
+ });
+}
+async function readSelected(){
+ const n=Number(document.getElementById("surah").value);
+ document.getElementById("status").textContent="Chargement...";
+ try{
+  const rows=await fetchSurah(n);
+  showRows(rows,n+" - "+names[n-1]);
+  document.getElementById("status").textContent="Sourate chargée.";
+ }catch(e){document.getElementById("status").textContent=e.message+" Vérifie ta connexion internet.";}
+}
+async function downloadAll(){
+ const button=document.getElementById("download");
+ button.disabled=true;
+ try{
+  for(let n=1;n<=114;n++){
+   document.getElementById("status").textContent="Téléchargement : sourate "+n+" sur 114...";
+   await fetchSurah(n);
+  }
+  document.getElementById("status").textContent="Téléchargement terminé. Les sourates sont enregistrées sur cet appareil.";
+  await prepareDaily();
+ }catch(e){document.getElementById("status").textContent="Téléchargement interrompu : "+e.message+". Recommence pour continuer.";}
+ button.disabled=false;
+}
+async function prepareDaily(){
+ allVerses=[];
+ for(let n=1;n<=114;n++){
+  const rows=await getSurah(n);
+  if(!rows){document.getElementById("dailyInfo").textContent="Télécharge d'abord le Coran pour préparer ta lecture quotidienne.";return;}
+  allVerses.push(...rows);
+ }
+ const day=elapsed(),range=dayRange(day,allVerses.length);
+ const today=allVerses.slice(range.start,range.end);
+ document.getElementById("dailyInfo").textContent="Jour "+day+" : versets "+(range.start+1)+" à "+range.end+" sur "+allVerses.length+".";
+ showRows(today,"Lecture du jour");
+}
+document.getElementById("read").onclick=readSelected;
+document.getElementById("download").onclick=downloadAll;
+document.getElementById("done").onclick=()=>{
+ const d=elapsed();
+ if(!completed.includes(d)){completed.push(d);localStorage.setItem("drkam_done",JSON.stringify(completed));}
+ updateProgress();
 };
-
-document.getElementById("read").onclick=()=>{
- document.getElementById("verses").innerHTML=
- "<p>Le contenu coranique sera affiché après intégration et vérification des données officielles.</p>";
-};
-
-document.getElementById("download").onclick=()=>{
- document.getElementById("status").textContent=
- "Le téléchargement du texte officiel sera activé après validation de la source et de ses autorisations.";
-};
-update();
+async function init(){
+ await openDB();
+ const select=document.getElementById("surah");
+ for(let n=2;n<=114;n++){
+  const option=document.createElement("option");
+  option.value=n;option.textContent=n+" - "+names[n-1];select.appendChild(option);
+ }
+ updateProgress();
+ await prepareDaily();
+}
+init().catch(e=>document.getElementById("status").textContent="Erreur d'initialisation : "+e.message);
 </script>
 </body>
 </html>
