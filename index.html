@@ -3,121 +3,110 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#176b45">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b35">
 <title>DR K.A.M - Un Coran en 365 jours</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5ed;color:#25352b}
-header{background:#176b45;color:white;padding:25px 16px;text-align:center}
-header h1{font-size:23px;margin:5px}
-header p{margin:8px;font-size:13px}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 2px 9px #0000000c}
-h2{font-size:18px;color:#176b45;margin-top:0}
-.progress{height:12px;background:#e6e6df;border-radius:20px;overflow:hidden}
-.progress div{height:100%;width:0;background:#d2a83e}
-.stats{display:flex;justify-content:space-between;text-align:center;gap:8px}
-.stats strong{display:block;font-size:22px;color:#176b45}
-button{border:0;border-radius:10px;padding:13px;background:#176b45;color:white;font-size:15px;width:100%;cursor:pointer}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f2;color:#26352a}
+header{background:#176b35;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0}
+main{max-width:750px;margin:auto;padding:15px}
+.card{background:white;padding:18px;margin-bottom:15px;border-radius:14px;box-shadow:0 2px 8px #0001}
+h2{font-size:19px;margin-top:0}
+button{background:#176b35;color:white;border:0;border-radius:9px;padding:13px 16px;font-size:15px;cursor:pointer}
 button:disabled{opacity:.5}
-.secondary{background:#d2a83e;color:#263328}
-select{padding:12px;width:100%;border:1px solid #ddd;border-radius:9px;margin:8px 0}
-.arabic{font-size:27px;line-height:2.1;text-align:right;direction:rtl}
-.translation{line-height:1.8;color:#555}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-nav button{background:#edf3ed;color:#176b45}
-footer{text-align:center;padding:20px;color:#777;font-size:12px}
+select{padding:12px;border:1px solid #ccc;border-radius:8px;width:100%}
+.progress{height:12px;background:#ddd;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:#2b9951}
+.arabic{direction:rtl;text-align:right;font-size:27px;line-height:2;margin-top:12px}
+.french{font-size:16px;line-height:1.8;margin:10px 0}
+.verse{padding:15px 0;border-bottom:1px solid #eee}
+small{color:#657368}
+#status{font-size:14px;line-height:1.6}
+footer{text-align:center;padding:20px;font-size:12px;color:#68766b}
 </style>
 </head>
 <body>
 <header>
-<div style="font-size:35px">☪</div>
 <h1>DR K.A.M</h1>
 <p>UN CORAN EN 365 JOURS</p>
-<p>Un peu chaque jour, le Coran en une année.</p>
 </header>
+
 <main>
 <section class="card">
-<h2>Bienvenue dans votre parcours</h2>
-<div class="stats">
-<div><strong id="days">0</strong>Jours lus</div>
-<div><strong id="percent">0%</strong>Progression</div>
-<div><strong id="remaining">365</strong>Jours restants</div>
-</div>
-<br>
+<h2>Bienvenue</h2>
+<p>Lis le Saint Coran en arabe et en français, jour après jour.</p>
 <div class="progress"><div id="bar"></div></div>
+<p id="progress">Progression : 0 jour terminé sur 365.</p>
 </section>
 
 <section class="card">
-<h2>📖 Votre programme annuel</h2>
-<p id="day">Jour 1 sur 365</p>
-<p>Votre lecture quotidienne vous rapproche de votre objectif.</p>
-<button onclick="showReading()">Commencer ma lecture</button>
+<h2>Programme de lecture</h2>
+<p id="today">Jour 1 sur 365</p>
+<button id="read">Ouvrir ma lecture</button>
+<button id="complete">Terminer ma journée</button>
 </section>
 
 <section class="card">
-<h2>Mes espaces de lecture</h2>
-<nav>
-<button onclick="showReading()">📖 Lire le Coran</button>
-<button onclick="showProgram()">📅 Programme</button>
-<button onclick="showProgress()">📊 Progression</button>
-<button onclick="showAudio()">🎧 Écouter</button>
-</nav>
+<h2>Lecture du Coran</h2>
+<div id="verses">
+<p>Les versets apparaîtront ici après le téléchargement des données.</p>
+</div>
 </section>
 
-<div id="content"></div>
+<section class="card">
+<h2>Télécharger les données</h2>
+<p>Prépare le texte pour la lecture hors connexion.</p>
+<button id="download">Télécharger le contenu</button>
+<p id="status">En attente du téléchargement.</p>
+</section>
+
+<section class="card">
+<h2>Informations</h2>
+<p>Traduction française : Muhammad Hamidullah, sous réserve de validation des conditions de réutilisation.</p>
+<p><a href="https://quranenc.com/fr/browse/french_hameedullah" target="_blank">Source de traduction QuranEnc</a></p>
+</section>
 </main>
-<footer>DR K.A.M · Un Coran en 365 jours</footer>
+
+<footer>DR K.A.M – Application gratuite</footer>
 
 <script>
-let completed=JSON.parse(localStorage.getItem("kam_days")||"[]");
-
+const KEY="drkam_progress";
+function getProgress(){
+ try{return JSON.parse(localStorage.getItem(KEY)||"[]")}
+ catch(e){return []}
+}
 function update(){
-let n=completed.length;
-document.getElementById("days").textContent=n;
-document.getElementById("percent").textContent=Math.round(n/365*100)+"%";
-document.getElementById("remaining").textContent=365-n;
-document.getElementById("bar").style.width=n/365*100+"%";
-document.getElementById("day").textContent="Jour "+Math.min(n+1,365)+" sur 365";
+ const done=getProgress();
+ document.getElementById("progress").textContent=
+ "Progression : "+done.length+" jours terminés sur 365.";
+ document.getElementById("bar").style.width=
+ Math.min(100,done.length/365*100)+"%";
 }
-function showReading(){
-document.getElementById("content").innerHTML=`
-<section class="card">
-<h2>📖 Lecture quotidienne</h2>
-<p>Le texte authentique du Coran et sa traduction seront intégrés ici.</p>
-<p>La lecture commencera par la sourate Al-Fatiha.</p>
-<p class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-<p class="translation">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.</p>
-<button onclick="completeDay()">Valider ma lecture du jour</button>
-</section>`;
-}
-function completeDay(){
-let day=completed.length+1;
-if(day<=365&&!completed.includes(day)){
-completed.push(day);
-localStorage.setItem("kam_days",JSON.stringify(completed));
-update();
-alert("Lecture enregistrée !");
-}
-}
-function showProgram(){
-document.getElementById("content").innerHTML=`
-<section class="card"><h2>📅 Programme annuel</h2>
-<p>Votre programme comportera 365 étapes de lecture.</p>
-<p>Les passages exacts seront intégrés après validation du découpage du Coran.</p></section>`;
-}
-function showProgress(){
-document.getElementById("content").innerHTML=`
-<section class="card"><h2>📊 Ma progression</h2>
-<p>${completed.length} jours validés sur 365.</p>
-<p>${365-completed.length} jours restants.</p></section>`;
-}
-function showAudio(){
-document.getElementById("content").innerHTML=`
-<section class="card"><h2>🎧 Récitation audio</h2>
-<p>Le lecteur audio et les récitateurs seront intégrés avec les ressources coraniques vérifiées.</p></section>`;
-}
+const day=Math.min(365,Math.floor(
+ (Date.now()-new Date(new Date().getFullYear(),0,1).getTime())/86400000
+ )+1);
+document.getElementById("today").textContent="Jour "+day+" sur 365";
+
+document.getElementById("complete").onclick=()=>{
+ const done=getProgress();
+ if(!done.includes(day))done.push(day);
+ localStorage.setItem(KEY,JSON.stringify(done));
+ update();
+ alert("Journée enregistrée.");
+};
+
+document.getElementById("read").onclick=()=>{
+ document.getElementById("verses").innerHTML=
+ "<p>Le contenu coranique sera affiché après intégration et vérification des données officielles.</p>";
+};
+
+document.getElementById("download").onclick=()=>{
+ document.getElementById("status").textContent=
+ "Le téléchargement du texte officiel sera activé après validation de la source et de ses autorisations.";
+};
 update();
 </script>
 </body>
